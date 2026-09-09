@@ -22,15 +22,13 @@ result.columns = [
     "Correlation_with_Validity"
 ]
 
-print("\n========================================")
+print("\n")
 print("SENSOR vs REFERENCE & VALIDITY")
-print("========================================")
 
 print(result.round(3))
 
-print("\n========================================")
+print("\n")
 print("SENSOR vs SENSOR CORRELATION")
-print("========================================")
 
 sensor_correlation = df[
     ["Sensor_S1", "Sensor_S2", "Sensor_S3", "Sensor_S4"]
