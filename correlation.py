@@ -1,13 +1,11 @@
 import pandas as pd
-
-file_path = "CPRI_Hackathon_Screening_Dataset_PARTICIPANT.xlsx"
-df = pd.read_excel(file_path, sheet_name="Training_Data")
+file_path =r"CPRI_Hackathon_Cleaned_no_outliers.xlsx"
+df = pd.read_excel(file_path)
 df["Validity_Numeric"] = df["Validity_Label"].map({
     "Valid": 1,
     "Invalid": 0
 })
-
-input_columns = ["Applied_Voltage_kV","Load_Current_A","Ambient_Temperature_C","Test_Duration_min","Sensor_S1","Sensor_S2","Sensor_S3","Sensor_S4"]
+input_columns = ["Sensor_S1","Sensor_S2","Sensor_S3","Sensor_S4"]
 
 correlation = df[input_columns + [
     "Reference_Parameter",
@@ -25,3 +23,5 @@ result.columns = [
 ]
 
 print(result)
+print("\n\nSelf Correlation:")
+print(df[["Sensor_S1","Sensor_S2","Sensor_S3","Sensor_S4"]].corr())
