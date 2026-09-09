@@ -52,8 +52,7 @@ operating_sensor_result = operating_sensor_correlation.loc[
     input_columns
 ]
 
-print("\n========================================")
+print("\n")
 print("OPERATING CONDITIONS vs SENSORS")
-print("========================================")
 
 print(operating_sensor_result.round(3))
