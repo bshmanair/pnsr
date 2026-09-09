@@ -1,13 +1,26 @@
-path=r"CPRI_Hackathon_Screening_Dataset_PARTICIPANT.xlsx"
 import pandas as pd
-import numpy as np
-from scipy import stats
+path=r"CPRI_Hackathon_Cleaned_missing_and_redundant.xlsx"
+df=pd.read_excel(path)
+columns = ["Applied_Voltage_kV","Load_Current_A","Ambient_Temperature_C",
+    "Test_Duration_min","Sensor_S1","Sensor_S2","Sensor_S3","Sensor_S4",
+    "Reference_Parameter"
+]
+ctr=0
+outlier_indices=set()
+for col in columns:
+    Q1=df[col].quantile(0.25)
+    Q3=df[col].quantile(0.75)
+    IQR=Q3-Q1
 
-df = pd.read_excel(path, sheet_name='Training_Data')
-column_to_check = ['Applied_Voltage_kV','Load_Current_A', 'Ambient_Temperature_C', 'Test_Duration_min', 'Sensor_S1','Sensor_S2','Sensor_S3','Sensor_S4']
+    lower = Q1 - 1.5 * IQR
+    upper = Q3 + 1.5 * IQR
+    outliers=df[(df[col]<lower)| (df[col]>upper)]
+    print(outliers)
+    print("Number of outliers:", len(outliers))
+    outlier_indices.update(outliers.index)
+    ctr+=len(outliers)
+print(f"\n\nTotal outliers: {ctr}")
 
-z_scores = np.abs(stats.zscore(df[column_to_check], nan_policy='omit'))
-z_outliers = df[z_scores > 3]
-
-print(f"{len(z_outliers)} number of outliers")
-print(f"ID's: {z_outliers['Test_ID'].to_list()}" )
+df = df.drop(index=outlier_indices)
+df.to_excel(r"CPRI_Hackathon_Cleaned_no_outliers.xlsx",index=False)
+print(len(df))
